@@ -717,7 +717,7 @@ WHERE isim LIKE '_talya'</code></pre>
       <pre class="sql"><code>SELECT isim || '''nin başkenti ' || baskent || '''dır.' AS cumle
   FROM ulkeler
  WHERE isim = 'Türkiye'</code></pre>
-      <p class="sol-note">Kısa açıklama: <code>'''nin başkenti '</code> sabitinin başındaki iki tek tırnaktan ilki dizeyi açar, ikinci ve üçüncüsü birlikte tek bir kesme işareti üretir; böylece parçalar birleşince <code>Türkiye'nin başkenti Ankara'dır.</code> metni oluşur.</p>
+      <p class="sol-note">Kısa açıklama: <code>'''nin başkenti '</code> sabitinin başındaki üç tek tırnaktan ilki dizeyi açar, ikinci ve üçüncüsü birlikte tek bir kesme işareti üretir; böylece parçalar birleşince <code>Türkiye'nin başkenti Ankara'dır.</code> metni oluşur.</p>
     </details>
   </div>
 
@@ -806,7 +806,7 @@ WHERE isim LIKE '_talya'</code></pre>
 
   <div class="example">
     <h4>Örnek: Kişi başına GSYİH'yi 1000'e yuvarlama</h4>
-    <p>Asya ülkeleri için kişi başına GSYİH'yi (<code>gsyih / nufus</code>) en yakın 1000 dolara yuvarlayıp sonucu nüfusa göre çoktan aza sıralayalım. Takma ada <code>ORDER BY</code> içinde değil, <code>nufus</code> sütunuyla sıraladığımıza dikkat edin.</p>
+    <p>Asya ülkeleri için kişi başına GSYİH'yi (<code>gsyih / nufus</code>) en yakın 1000 dolara yuvarlayıp sonucu nüfusa göre çoktan aza sıralayalım. <code>ORDER BY</code>'da sıralamayı takma ada göre değil, <code>nufus</code> sütununa göre yaptığımıza dikkat edin.</p>
     <pre class="sql"><code>SELECT isim,
        ROUND(gsyih / nufus, -3) AS kisi_basi_gsyih
   FROM ulkeler
@@ -1207,7 +1207,7 @@ WHERE isim LIKE '_talya'</code></pre>
  WHERE (yil = 1903 AND dal = 'Fizik')
     OR (yil = 1911 AND dal = 'Kimya')
  ORDER BY yil</code></pre>
-      <p class="sol-note">Parantezler her çifti kendi içinde tutar; ikisi de Marie Curie'ye ait olan iki satır döner. Parantezsiz yazılsaydı <code>AND</code>'in önceliği yüzünden 1911 Fizik ödülü (Wilhelm Wien) de yanlışlıkla sonuca karışırdı.</p>
+      <p class="sol-note">Parantezler her çifti kendi içinde tutar; ikisi de Marie Curie'ye ait olan iki satır döner. Bu sorguda <code>AND</code> zaten <code>OR</code>'dan önce bağlandığı için parantezsiz yazım da aynı sonucu verirdi; parantezler niyeti açıkça göstermek için eklenmiştir. Ancak ikinci dalda dal koşulu olmasaydı (örneğin <code>... OR yil = 1911</code> yazılsaydı) 1911'in tüm ödülleri, Wilhelm Wien'in Fizik ödülü dahil, sonuca karışırdı.</p>
     </details>
   </div>
 
@@ -2274,7 +2274,7 @@ HAVING COUNT(*) &gt;= 2
  WHERE f.yil &gt; 2010
    AND r.sira = 1
  ORDER BY f.yil, f.ad</code></pre>
-      <p class="sol-note">Yıl filtresi ile başrol filtresi aynı WHERE içinde birleşir; <code>ORDER BY</code>'daki ikinci anahtar, aynı yıldaki filmler için sıralamayı kararlı kılar. Sonuçta Kış Uykusu, Interstellar ve Ahlat Ağacı görünür.</p>
+      <p class="sol-note">Yıl filtresi ile başrol filtresi aynı WHERE içinde birleşir; <code>ORDER BY</code>'daki ikinci anahtar, aynı yıldaki filmler için sıralamayı kararlı kılar. Sonuçta sırasıyla Interstellar, Kış Uykusu ve Ahlat Ağacı görünür (2014 yılında <code>I</code>, <code>K</code>'den önce gelir).</p>
     </details>
   </div>
 
@@ -2904,16 +2904,16 @@ HAVING COUNT(*) &gt; 1
     <div class="table-scroll"><table class="data">
       <thead><tr><th>pers_no</th><th>ad</th><th>gorev</th><th>yonetici_no</th><th>ise_giris</th><th>maas</th><th>prim</th><th>bolum_no</th></tr></thead>
       <tbody>
-        <tr><td>1001</td><td>Deniz Kaya</td><td>GENEL MÜDÜR</td><td>NULL</td><td>17.11.2015</td><td>26000</td><td>NULL</td><td>10</td></tr>
-        <tr><td>1002</td><td>Selin Acar</td><td>MÜDÜR</td><td>1001</td><td>02.04.2017</td><td>21000</td><td>NULL</td><td>20</td></tr>
-        <tr><td>1003</td><td>Burak Şen</td><td>MÜDÜR</td><td>1001</td><td>01.05.2017</td><td>20500</td><td>NULL</td><td>30</td></tr>
-        <tr><td>1004</td><td>Cem Yıldız</td><td>ANALİST</td><td>1002</td><td>03.12.2018</td><td>18000</td><td>NULL</td><td>20</td></tr>
-        <tr><td>1005</td><td>Aylin Koç</td><td>ANALİST</td><td>1002</td><td>23.01.2019</td><td>17500</td><td>NULL</td><td>20</td></tr>
+        <tr><td>1001</td><td>Deniz Kaya</td><td>GENEL MÜDÜR</td><td><em>NULL</em></td><td>17.11.2015</td><td>26000</td><td><em>NULL</em></td><td>10</td></tr>
+        <tr><td>1002</td><td>Selin Acar</td><td>MÜDÜR</td><td>1001</td><td>02.04.2017</td><td>21000</td><td><em>NULL</em></td><td>20</td></tr>
+        <tr><td>1003</td><td>Burak Şen</td><td>MÜDÜR</td><td>1001</td><td>01.05.2017</td><td>20500</td><td><em>NULL</em></td><td>30</td></tr>
+        <tr><td>1004</td><td>Cem Yıldız</td><td>ANALİST</td><td>1002</td><td>03.12.2018</td><td>18000</td><td><em>NULL</em></td><td>20</td></tr>
+        <tr><td>1005</td><td>Aylin Koç</td><td>ANALİST</td><td>1002</td><td>23.01.2019</td><td>17500</td><td><em>NULL</em></td><td>20</td></tr>
         <tr><td>1006</td><td>Emre Polat</td><td>SATIŞ UZMANI</td><td>1003</td><td>20.02.2019</td><td>12500</td><td>3000</td><td>30</td></tr>
         <tr><td>1007</td><td>Gizem Ak</td><td>SATIŞ UZMANI</td><td>1003</td><td>28.09.2020</td><td>12000</td><td>5000</td><td>30</td></tr>
         <tr><td>1008</td><td>Kerem Uz</td><td>SATIŞ UZMANI</td><td>1003</td><td>08.09.2021</td><td>11500</td><td>0</td><td>30</td></tr>
-        <tr><td>1009</td><td>Merve Can</td><td>MEMUR</td><td>1004</td><td>12.01.2022</td><td>9500</td><td>NULL</td><td>20</td></tr>
-        <tr><td>1010</td><td>Onur Tekin</td><td>MEMUR</td><td>1003</td><td>03.12.2022</td><td>9000</td><td>NULL</td><td>30</td></tr>
+        <tr><td>1009</td><td>Merve Can</td><td>MEMUR</td><td>1004</td><td>12.01.2022</td><td>9500</td><td><em>NULL</em></td><td>20</td></tr>
+        <tr><td>1010</td><td>Onur Tekin</td><td>MEMUR</td><td>1003</td><td>03.12.2022</td><td>9000</td><td><em>NULL</em></td><td>30</td></tr>
       </tbody>
     </table></div>
   </div>
